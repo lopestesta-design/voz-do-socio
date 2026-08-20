@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container dashboard">
+        <div class="dash-header">
+            <h1>Dashboard — Conselho</h1>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="/admin/enquetes" class="btn-exportar">Enquetes</a>
+            <a href="/admin/socios" class="btn-exportar">Sócios</a>
+            <a href="/admin/dados-pessoais" class="btn-exportar">Dados pessoais</a>
+            <a href="/admin/relatorio" class="btn-exportar">Relatório PDF</a>
+            <a href="/admin/exportar" class="btn-exportar">CSV</a>
+        </div>
+        </div>    
+        
+        <div class="metric-grid">
+            <div class="metric-card">
+                <span class="metric-label">Opiniões</span>
+                <span class="metric-value">{{ total_opinioes }}</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Este mês</span>
+                <span class="metric-value">{{ opinioes_mes }}</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Votos enquete</span>
+                <span class="metric-value">{{ total_votos }}</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Visitantes únicos</span>
+                <span class="metric-value">{{ total_visitantes }}</span>
+            </div>
+        </div>
+
+        <h2>Por categoria</h2>
+        <div class="categoria-lista">
+            {% for nome, qtd in por_categoria %}
+            <div class="categoria-item">
+                <span class="cat-nome">{{ nome }}</span>
+                <div class="cat-barra">
+                    <div class="cat-barra-fill" style="width: {{ (qtd / total_opinioes * 100) if total_opinioes else 0 }}%;"></div>
+                </div>
+                <span class="cat-qtd">{{ qtd }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if resultado_enquetes %}
+        <h2>Enquetes ativas</h2>
+        <a href="/admin/enquetes" style="font-size:11px; color:#4db848; text-decoration:none;">Gerenciar enquetes →</a>
+        {% for item in resultado_enquetes %}
+        <p class="pergunta-enquete" style="margin-top:12px; font-weight:600;">{{ item.enquete.pergunta }}</p>
+        <div class="categoria-lista">
+            {% for texto, votos in item.opcoes %}
+            <div class="categoria-item">
+                <span class="cat-nome">{{ texto }}</span>
+                <span class="cat-qtd">{{ votos }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <h2>Últimas opiniões</h2>
+        <div class="opinioes-lista">
+            {% for o in ultimas_opinioes %}
+            <div class="opiniao-item">
+                <span class="opiniao-cat">{{ o.categoria.nome }}</span>
+                <p>{{ o.texto }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2>Acesso dos sócios</h2>
+        <div class="verificacao-toggle">
+            <div>
+                <strong>Verificação por CPF</strong>
+                <span class="verificacao-status {% if verificacao_ativa %}status-on{% else %}status-off{% endif %}">
+                    {% if verificacao_ativa %}Ativada{% else %}Desativada{% endif %}
+                </span>
+                <p class="verificacao-desc">
+                    {% if verificacao_ativa %}
+                    Apenas sócios com CPF cadastrado podem participar.
+                    {% else %}
+                    Qualquer pessoa pode participar sem verificação.
+                    {% endif %}
+                </p>
+            </div>
+            <form method="POST" action="/admin/verificacao/toggle">
+                <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+                <button type="submit" class="btn-toggle {% if verificacao_ativa %}btn-toggle-on{% else %}btn-toggle-off{% endif %}">
+                    {% if verificacao_ativa %}Desativar{% else %}Ativar{% endif %}
+                </button>
+            </form>
+        </div>
+
+        <a href="/" class="voltar">Voltar ao início</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

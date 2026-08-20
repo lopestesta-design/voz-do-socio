@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Sócio - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Confirme que é {{ termo_membro }}</h1>
+            <p>Só pedimos isso uma vez neste aparelho</p>
+        </header>
+
+        <form method="POST" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <input type="hidden" name="destino" value="{{ destino }}">
+            <label for="cpf">CPF (só números)</label>
+            <input type="text" name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+
+            {% if erro %}
+            <p style="color:#c0392b; font-size:12px; margin-top:8px;">{{ erro }}</p>
+            {% endif %}
+
+            <p class="aviso">Seu CPF é usado apenas para confirmar que você é sócio. Não fica vinculado às suas opiniões ou votos.</p>
+
+            <button type="submit">Confirmar</button>
+        </form>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Área do Conselho</h1>
+            <p>Acesso restrito</p>
+        </header>
+        <form method="POST" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <label for="senha">Senha</label>
+            <div style="display:flex; align-items:center; border:1.5px solid #eceae2; border-radius:10px; background:#fcfbf8; overflow:hidden;">
+                <input type="password" name="senha" id="senha" required style="border:none; background:transparent; flex:1; padding:11px 12px; font-size:14px; outline:none;">
+                <button type="button" id="toggle-senha" style="background:none; border:none; cursor:pointer; font-size:16px; padding:0 12px; line-height:1;">👁️</button>
+            </div>
+            {% if erro %}
+            <p style="color:#c0392b; font-size:12px; margin-top:8px;">{{ erro }}</p>
+            {% endif %}
+            <button type="submit" formaction="/admin">Entrar</button>
+        </form>
+    </div>
+
+    <script>
+        const inputSenha = document.getElementById('senha');
+        const botaoOlho = document.getElementById('toggle-senha');
+
+        botaoOlho.addEventListener('click', () => {
+            if (inputSenha.type === 'password') {
+                inputSenha.type = 'text';
+                botaoOlho.textContent = '🙈';
+            } else {
+                inputSenha.type = 'password';
+                botaoOlho.textContent = '👁️';
+            }
+        });
+    </script>
+
+    {% include "_rodape.html" %}
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Política de Privacidade</h1>
+            <p>{{ nome_sistema }}</p>
+        </header>
+
+        <div class="politica">
+            <h3>O que coletamos</h3>
+            <p>Ao usar este canal, você pode enviar uma opinião (categoria e texto) ou votar em uma enquete. O nome e o telefone são <strong>opcionais</strong> — só são solicitados caso você deseje ser contatado sobre a sua manifestação.</p>
+
+            <h3>Como usamos</h3>
+            <p>As informações são usadas exclusivamente para levantar necessidades, reclamações e sugestões dos sócios, sendo apresentadas de forma consolidada ao Conselho e à Diretoria do clube.</p>
+
+            <h3>Anonimato</h3>
+            <p>Se você não preencher nome e telefone, sua opinião é registrada de forma anônima, sem qualquer identificação.</p>
+
+            <h3>Integridade dos dados</h3>
+            <p>O conteúdo das opiniões e os votos não são editados nem excluídos após o envio, garantindo que refletem exatamente o que foi enviado por você. A única alteração possível é a remoção do nome e do telefone, a seu pedido — veja abaixo.</p>
+
+            <h3>Compartilhamento</h3>
+            <p>Os dados não são vendidos, compartilhados ou usados para qualquer finalidade fora do propósito deste canal.</p>
+
+            <h3>Seus direitos (LGPD)</h3>
+            <p>Você pode pedir a qualquer momento, pelo contato abaixo, a exclusão dos dados pessoais que informou. Apagamos o nome e o telefone, e o texto da sua opinião permanece registrado, sem qualquer identificação.</p>
+            <p>Se você enviou sem preencher nome e telefone, não há o que excluir: a opinião já é anônima e não guardamos nenhum vínculo entre ela e quem a escreveu.</p>
+
+            <h3>Responsável pelos dados</h3>
+            <p>Este canal é mantido por <strong>{{ responsavel_nome }}</strong>, {{ responsavel_cargo }}, responsável pelo tratamento dos dados aqui informados. Trata-se de uma iniciativa pessoal: <strong>não é um serviço oficial do clube</strong>.</p>
+            <p>Contato para dúvidas, correções e pedidos de exclusão: <a href="mailto:{{ responsavel_email }}">{{ responsavel_email }}</a></p>
+        </div>
+
+        <a href="/" class="voltar">Voltar ao início</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

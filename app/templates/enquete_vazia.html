@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sem enquete - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>{{ mensagem or 'Nenhuma enquete ativa' }}</h1>
+            <p>Volte mais tarde</p>
+        </header>
+        <a href="/" class="voltar">Voltar ao início</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

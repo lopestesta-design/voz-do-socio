@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquete - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Enquete</h1>
+            <p>{{ enquete.pergunta }}</p>
+        </header>
+
+        <form method="POST" action="/enquete/votar" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <input type="hidden" name="enquete_id" value="{{ enquete.id }}">
+            {% for opcao in enquete.opcoes %}
+            <label class="opcao-enquete">
+                <input type="radio" name="opcao_id" value="{{ opcao.id }}" required>
+                {{ opcao.texto_opcao }}
+            </label>
+            {% endfor %}
+            <button type="submit">Votar</button>
+        </form>
+
+        <a href="/" class="voltar">Voltar</a>
+    </div>
+
+    <script>
+    document.querySelector('.form').addEventListener('submit', function(e) {
+        const botao = this.querySelector('button[type="submit"]');
+        botao.disabled = true;
+        botao.textContent = 'Enviando...';
+    });
+    </script>
+
+    {% include "_rodape.html" %}
+</body>
+</html>

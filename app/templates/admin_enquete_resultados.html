@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container dashboard">
+        <div class="dash-header">
+            <h1 id="titulo-status">Resultados</h1>
+            <div style="display:flex; gap:8px;">
+                <button onclick="window.print()" class="btn-exportar">Imprimir</button>
+                <a href="#" id="link-pdf" class="btn-exportar">PDF</a>
+            </div>
+        </div>
+
+        <p id="pergunta-texto" style="font-size:14px; font-weight:600; color:#16281f; margin-bottom:4px;"></p>
+        <p id="total-votos" class="pergunta-enquete"></p>
+
+        <div id="lista-resultados" class="categoria-lista"></div>
+
+        <p id="status-tempo-real" style="font-size:10px; color:#9aa39c; text-align:center; margin-top:16px;"></p>
+
+        <a href="/admin/enquetes" class="voltar no-print">Voltar às enquetes</a>
+    </div>
+
+    <script>
+        const enqueteId = {{ enquete.id }};
+        document.getElementById('link-pdf').href = '/admin/relatorio?tipo=enquete&enquete_id=' + enqueteId;
+
+        async function carregarResultados() {
+            try {
+                const resp = await fetch('/admin/enquetes/' + enqueteId + '/resultados/dados');
+                const dados = await resp.json();
+
+                document.getElementById('titulo-status').textContent = dados.ativa ? 'Resultados — ao vivo' : 'Resultados — encerrada';
+                document.getElementById('pergunta-texto').textContent = dados.pergunta;
+                document.getElementById('total-votos').textContent = 'Total de votos: ' + dados.total_votos;
+
+                const lista = document.getElementById('lista-resultados');
+                lista.innerHTML = '';
+                dados.opcoes.forEach(opcao => {
+                    const item = document.createElement('div');
+                    item.className = 'categoria-item';
+                    item.innerHTML = `
+                        <span class="cat-nome" style="width:120px;">${opcao.texto}</span>
+                        <div class="cat-barra"><div class="cat-barra-fill" style="width:${opcao.pct}%;"></div></div>
+                        <span class="cat-qtd">${opcao.votos}</span>
+                    `;
+                    lista.appendChild(item);
+                });
+
+                const agora = new Date().toLocaleTimeString('pt-BR');
+                document.getElementById('status-tempo-real').textContent = dados.ativa
+                    ? 'Atualizado às ' + agora + ' — atualização automática a cada 5s'
+                    : 'Enquete encerrada';
+            } catch (e) {
+                console.error('Erro ao carregar resultados', e);
+            }
+        }
+
+        carregarResultados();
+        setInterval(carregarResultados, 5000);
+    </script>
+    {% include "_rodape.html" %}
+</body>
+</html>

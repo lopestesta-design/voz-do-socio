@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sócios - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Lista de Sócios</h1>
+            <p>{{ total_socios }} sócio(s) cadastrado(s)</p>
+        </header>
+
+        {% if mensagem %}
+        <p style="font-size:13px; color:#2b6cb8; background:#eaf2fb; padding:10px; border-radius:8px; margin-bottom:16px;">{{ mensagem }}</p>
+        {% endif %}
+
+        {% if erro %}
+        <p style="font-size:13px; color:#c0392b; background:#fdecea; padding:10px; border-radius:8px; margin-bottom:16px;">{{ erro }}</p>
+        {% endif %}
+
+        {% if rejeitadas %}
+        <div style="font-size:13px; color:#8a5a00; background:#fdf4e3; padding:12px; border-radius:8px; margin-bottom:16px;">
+            <strong>Linhas ignoradas ({{ rejeitadas|length }})</strong>
+            <p style="margin:6px 0 10px; font-size:12px;">
+                Estes CPFs <strong>não</strong> foram cadastrados. Corrija na planilha
+                e importe de novo — reimportar não duplica quem já entrou.
+            </p>
+            <ul style="margin:0; padding-left:18px;">
+                {% for numero, texto, motivo in rejeitadas[:15] %}
+                <li style="margin-bottom:4px;">
+                    Linha {{ numero }}: <code>{{ texto[:40] or '(vazio)' }}</code> — {{ motivo }}
+                </li>
+                {% endfor %}
+            </ul>
+            {% if rejeitadas|length > 15 %}
+            <p style="margin:8px 0 0; font-size:12px;">… e mais {{ rejeitadas|length - 15 }} linha(s).</p>
+            {% endif %}
+            <p style="margin:10px 0 0; font-size:12px;">
+                Dica: formate a coluna do CPF como <strong>Texto</strong> no Excel
+                (ou use o formato 000.000.000-00) e salve como <strong>CSV UTF-8</strong>.
+            </p>
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <label for="arquivo_csv">Importar CSV (uma coluna com os CPFs)</label>
+            <input type="file" name="arquivo_csv" id="arquivo_csv" accept=".csv" required>
+            <button type="submit">Importar</button>
+        </form>
+
+        <a href="/admin" class="voltar">Voltar ao dashboard</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

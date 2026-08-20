@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquetes - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container dashboard">
+        <div class="dash-header">
+            <h1>Enquetes</h1>
+            <a href="/admin/enquetes/nova" class="btn-exportar">Nova enquete</a>
+        </div>
+
+        <div class="opinioes-lista">
+            {% for enquete in enquetes %}
+            <div class="opiniao-item">
+                <span class="opiniao-cat" style="color: {{ '#2b6cb8' if enquete.ativa else '#9aa39c' }};">
+                    {{ 'Ativa' if enquete.ativa else 'Encerrada' }}
+                </span>
+                <p style="font-weight: 600; margin-bottom: 8px;">{{ enquete.pergunta }}</p>
+                {% if enquete.data_inicio or enquete.data_fim %}
+                <p style="font-size:11px; color:#8a8f89; margin-bottom:8px;">
+                    {% if enquete.data_inicio %}De {{ enquete.data_inicio.strftime('%d/%m/%Y') }}{% endif %}
+                    {% if enquete.data_fim %} até {{ enquete.data_fim.strftime('%d/%m/%Y') }}{% endif %}
+                </p>
+                {% endif %}
+                <a href="/admin/enquetes/{{ enquete.id }}/resultados" style="font-size:11px; color:#2b6cb8; text-decoration:none;">Ver resultados →</a>
+                <div style="display: flex; gap: 8px; margin-top: 8px;">
+                    {% if not enquete.ativa %}
+                    <form method="POST" action="/admin/enquetes/{{ enquete.id }}/ativar">
+                        <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+                        <button type="submit" class="btn-exportar" style="border-color:#2b6cb8; color:#2b6cb8;">Ativar</button>
+                    </form>
+                    {% else %}
+                    <form method="POST" action="/admin/enquetes/{{ enquete.id }}/encerrar">
+                        <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+                        <button type="submit" class="btn-exportar" style="border-color:#c0392b; color:#c0392b;">Encerrar</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            {% if not enquetes %}
+            <p style="font-size:13px; color:#8a8f89;">Nenhuma enquete criada ainda.</p>
+            {% endif %}
+        </div>
+
+        <a href="/admin" class="voltar">Voltar ao dashboard</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

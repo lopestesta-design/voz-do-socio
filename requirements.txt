@@ -1,0 +1,39 @@
+# A Voz do Sócio — dependências de produção
+# Instalar com: venv/bin/pip install -r requirements.txt
+#
+# Versões fixadas para que a VPS e qualquer nova instalação subam idênticas.
+# Para atualizar um pacote, altere a versão aqui e rode o comando acima.
+
+# --- aplicação web ---
+Flask==3.1.3
+Werkzeug==3.1.8
+gunicorn==26.0.0
+
+# --- banco de dados ---
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.51
+
+# --- rate limiting (limites por IP) ---
+Flask-Limiter==4.1.1
+
+# --- geração de PDF dos relatórios ---
+reportlab==5.0.0
+pillow==12.3.0
+
+# --- leitura do .env (SECRET_KEY, ADMIN_SENHA_HASH) ---
+python-dotenv==1.2.2
+
+# --- dependências indiretas, fixadas para builds reproduzíveis ---
+blinker==1.9.0
+charset-normalizer==3.4.9
+click==8.4.2
+Deprecated==1.3.1
+greenlet==3.5.5
+itsdangerous==2.2.0
+Jinja2==3.1.6
+limits==5.8.0
+MarkupSafe==3.0.3
+ordered-set==4.1.0
+packaging==26.3
+typing_extensions==4.16.0
+wrapt==2.3.0

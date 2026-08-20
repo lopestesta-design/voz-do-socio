@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deixar opinião - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Deixar opinião</h1>
+            <p>Sua voz ajuda o clube a melhorar</p>
+        </header>
+
+        {% if erro %}
+        <p style="color:#c0392b; font-size:12px; margin-top:8px;">{{ erro }}</p>
+        {% endif %}
+
+        <form method="POST" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <label for="categoria_id">Categoria</label>
+            <select name="categoria_id" id="categoria_id" required>
+                {% for categoria in categorias %}
+                <option value="{{ categoria.id }}" data-nome="{{ categoria.nome }}">{{ categoria.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <div id="campo-outros" style="display:none;">
+                <label for="outros_especificar">Qual assunto?</label>
+                <input type="text" name="outros_especificar" id="outros_especificar" maxlength="60" placeholder="Descreva em poucas palavras">
+            </div>
+
+            <label for="texto">Sua opinião</label>
+            <textarea name="texto" id="texto" rows="4" maxlength="5000" placeholder="Conte o que você pensa..." required></textarea>
+
+            <p class="aviso">Resposta anônima por padrão</p>
+
+            <label for="nome_socio">Nome (opcional)</label>
+            <input type="text" name="nome_socio" id="nome_socio" maxlength="120" placeholder="Só se quiser ser contatado">
+
+            <label for="telefone_socio">Telefone (opcional)</label>
+            <input type="text" name="telefone_socio" id="telefone_socio" maxlength="20" placeholder="Só se quiser ser contatado">
+
+            <p class="consentimento">Ao enviar, você concorda com nossa <a href="/privacidade" target="_blank">Política de Privacidade</a>.</p>
+
+            <button type="submit">Enviar opinião</button>
+        </form>
+
+        <a href="/" class="voltar">Voltar</a>
+    </div>
+
+    <script>
+        const select = document.getElementById('categoria_id');
+        const campoOutros = document.getElementById('campo-outros');
+        const inputOutros = document.getElementById('outros_especificar');
+
+        function checarCategoria() {
+            const opcaoSelecionada = select.options[select.selectedIndex];
+            const nome = opcaoSelecionada.getAttribute('data-nome');
+            if (nome === 'Outros') {
+                campoOutros.style.display = 'block';
+                inputOutros.setAttribute('required', 'required');
+            } else {
+                campoOutros.style.display = 'none';
+                inputOutros.removeAttribute('required');
+            }
+        }
+
+        document.querySelector('.form').addEventListener('submit', function(e) {
+            const botao = this.querySelector('button[type="submit"]');
+            botao.disabled = true;
+            botao.textContent = 'Enviando...';
+        });
+
+        select.addEventListener('change', checarCategoria);
+        checarCategoria();
+    </script>
+    {% include "_rodape.html" %}
+</body>
+</html>

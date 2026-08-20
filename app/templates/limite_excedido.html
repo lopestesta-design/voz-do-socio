@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aguarde um momento - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>{{ titulo }}</h1>
+            {% if minutos %}
+            <p>Tente novamente em cerca de {{ minutos }} minuto{{ 's' if minutos > 1 else '' }}</p>
+            {% endif %}
+        </header>
+
+        <p class="aviso">{{ mensagem }}</p>
+
+        <p class="aviso">Se você acredita que isso é um engano, procure a
+        secretaria do clube ou tente novamente mais tarde
+        usando a rede de dados do seu celular.</p>
+
+        <a href="/" class="voltar">Voltar ao início</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

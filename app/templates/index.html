@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ nome_sistema }}</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    <div class="splash" aria-hidden="true">
+        <img src="{{ url_for('static', filename='logo.png') }}?v={{ versao_assets }}"
+             alt="" class="splash-logo" width="140" height="140">
+    </div>
+
+    <div class="app-shell">
+        <div class="app-header">
+            <img src="{{ url_for('static', filename='logo.png') }}?v={{ versao_assets }}"
+                 alt="" class="app-logo-img" width="52" height="52">
+            <div class="app-logo-texto">
+                <div class="app-logo-nome">{{ nome_sistema }}</div>
+            </div>
+        </div>
+
+        <div class="app-body">
+            <p class="app-secao">Participe agora</p>
+
+            <div class="menu">
+                <a href="/opiniao" class="card-link">
+                    <div class="card-icon">💬</div>
+                    <div class="card-texto">
+                        <strong>Deixar opinião</strong>
+                        <span>Reclamação, elogio ou sugestão</span>
+                    </div>
+                    <div class="card-arrow">›</div>
+                </a>
+                <a href="/enquete" class="card-link">
+                    <div class="card-icon">📊</div>
+                    <div class="card-texto">
+                        <strong>Enquete ativa</strong>
+                        <span>Vote e faça a diferença</span>
+                    </div>
+                    <div class="card-arrow">›</div>
+                </a>
+            </div>
+
+            <!-- Fica escondido até o navegador avisar que a instalação é possível.
+                 Sem isto o sócio precisaria achar "Instalar" no menu do Chrome. -->
+            <div class="instalar" id="instalar" hidden>
+                <button id="btn-instalar" class="btn-instalar" type="button">
+                    <span class="btn-instalar-icone" aria-hidden="true">⤓</span>
+                    <span class="btn-instalar-texto">
+                        <strong>Instalar o app</strong>
+                        <span>Fica na tela do celular, abre direto</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="compartilhar">
+                <button id="btn-compartilhar" class="btn-share">Compartilhar</button>
+                <a id="btn-whatsapp" class="btn-share btn-whatsapp" href="#" target="_blank">Enviar no WhatsApp</a>
+            </div>
+
+            <p class="rodape-privacidade">
+                <a href="/privacidade">Política de Privacidade</a>
+                &nbsp;·&nbsp;
+                <a href="/admin">Área do Conselho</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const url = window.location.origin;
+        const mensagem = 'Dá uma olhada no canal "{{ nome_sistema }}": ' + url;
+
+        document.getElementById('btn-whatsapp').href =
+            'https://wa.me/?text=' + encodeURIComponent(mensagem);
+
+        const btnCompartilhar = document.getElementById('btn-compartilhar');
+        if (navigator.share) {
+            btnCompartilhar.addEventListener('click', () => {
+                navigator.share({
+                    title: '{{ nome_sistema }}',
+                    text: 'Dá uma olhada no canal "{{ nome_sistema }}"',
+                    url: url
+                });
+            });
+        } else {
+            btnCompartilhar.style.display = 'none';
+        }
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js');
+        }
+
+        // Botão de instalar. O Chrome só deixa abrir a janela de instalação a
+        // partir deste evento, e cada evento vale um único uso — por isso o
+        // botão some depois do clique e volta na próxima visita, caso o sócio
+        // tenha desistido. Em quem já instalou o evento não dispara.
+        let promptInstalar = null;
+        const blocoInstalar = document.getElementById('instalar');
+        const btnInstalar = document.getElementById('btn-instalar');
+
+        window.addEventListener('beforeinstallprompt', (evento) => {
+            evento.preventDefault();
+            promptInstalar = evento;
+            blocoInstalar.hidden = false;
+        });
+
+        btnInstalar.addEventListener('click', async () => {
+            if (!promptInstalar) return;
+            blocoInstalar.hidden = true;
+            promptInstalar.prompt();
+            await promptInstalar.userChoice;
+            promptInstalar = null;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            blocoInstalar.hidden = true;
+            promptInstalar = null;
+        });
+    </script>
+    {% include "_rodape.html" %}
+</body>
+</html>

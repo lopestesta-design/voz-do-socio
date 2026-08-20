@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquetes - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <div class="selo">📊</div>
+            <h1>Enquetes em aberto</h1>
+            <p>Escolha uma enquete para votar</p>
+        </header>
+
+        <div class="menu">
+            {% for enquete in enquetes %}
+            <a href="/enquete/{{ enquete.id }}" class="card-link">
+                <div class="card-icon">📋</div>
+                <div class="card-texto">
+                    <strong>{{ enquete.pergunta }}</strong>
+                    {% if enquete.data_fim %}
+                    <span>Participe até {{ enquete.data_fim.strftime('%d/%m') }}</span>
+                    {% else %}
+                    <span>Aberta para votação</span>
+                    {% endif %}
+                </div>
+                <div class="card-arrow">›</div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <a href="/" class="voltar">Voltar</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

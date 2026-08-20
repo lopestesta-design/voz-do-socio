@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerar Relatório - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Gerar Relatório</h1>
+            <p>Exportação em PDF</p>
+        </header>
+
+        <div class="tipo-relatorio">
+            <button type="button" class="tab-btn active" data-tipo="opinioes">Opiniões</button>
+            <button type="button" class="tab-btn" data-tipo="enquete">Enquete</button>
+        </div>
+
+        <form method="POST" action="/admin/relatorio/gerar" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <input type="hidden" name="tipo" id="tipo" value="opinioes">
+
+            <div id="bloco-opinioes">
+                <label for="categoria_id">Categoria (opcional)</label>
+                <select name="categoria_id" id="categoria_id">
+                    <option value="">Todas as categorias</option>
+                    {% for categoria in categorias %}
+                    <option value="{{ categoria.id }}">{{ categoria.nome }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="data_inicio">De</label>
+                <input type="date" name="data_inicio" id="data_inicio">
+
+                <label for="data_fim">Até</label>
+                <input type="date" name="data_fim" id="data_fim">
+            </div>
+
+            <div id="bloco-enquete" style="display:none;">
+                <label for="enquete_id">Enquete</label>
+                <select name="enquete_id" id="enquete_id">
+                    {% for enquete in enquetes %}
+                    <option value="{{ enquete.id }}">{{ enquete.pergunta }}{% if enquete.ativa %} (ativa){% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Gerar PDF</button>
+        </form>
+
+        <a href="/admin" class="voltar">Voltar ao dashboard</a>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const campoTipo = document.getElementById('tipo');
+        const blocoOpinioes = document.getElementById('bloco-opinioes');
+        const blocoEnquete = document.getElementById('bloco-enquete');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const tipo = tab.getAttribute('data-tipo');
+                campoTipo.value = tipo;
+
+                if (tipo === 'enquete') {
+                    blocoOpinioes.style.display = 'none';
+                    blocoEnquete.style.display = 'block';
+                } else {
+                    blocoOpinioes.style.display = 'block';
+                    blocoEnquete.style.display = 'none';
+                }
+            });
+        });
+
+        document.querySelector('.form').addEventListener('submit', function(e) {
+            const botao = this.querySelector('button[type="submit"]');
+            botao.disabled = true;
+            botao.textContent = 'Gerando...';
+        });
+    </script>
+    {% include "_rodape.html" %}
+</body>
+</html>

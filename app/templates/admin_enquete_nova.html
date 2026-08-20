@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Enquete - A Voz do Sócio</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Nova enquete</h1>
+            <p>Preencha a pergunta e as opções</p>
+        </header>
+
+        <form method="POST" class="form">
+            <input type="hidden" name="_csrf" value="{{ token_csrf() }}">
+            <label for="pergunta">Pergunta</label>
+            <input type="text" name="pergunta" id="pergunta" placeholder="Ex: Você usaria...?" required>
+
+            <label for="opcao1">Opção 1</label>
+            <input type="text" name="opcao1" id="opcao1" required>
+
+            <label for="opcao2">Opção 2</label>
+            <input type="text" name="opcao2" id="opcao2" required>
+
+            <label for="opcao3">Opção 3 (opcional)</label>
+            <input type="text" name="opcao3" id="opcao3">
+
+            <label for="opcao4">Opção 4 (opcional)</label>
+            <input type="text" name="opcao4" id="opcao4">
+
+            <label style="display:flex; align-items:center; gap:8px; margin-top:16px; cursor:pointer;"></label>
+            <input type="checkbox" name="ativar_agora" style="width:auto;" checked>
+            <label for="data_inicio">Início (opcional)</label>
+            <input type="date" name="data_inicio" id="data_inicio">
+
+            <label for="data_fim">Fim (opcional)</label>
+            <input type="date" name="data_fim" id="data_fim">
+                <span style="font-size:12px; font-weight:400; margin-top:0;">Ativar esta enquete agora (encerra a atual, se houver)</span>
+            </label>
+
+            <button type="submit">Criar enquete</button>
+        </form>
+
+        <a href="/admin/enquetes" class="voltar">Voltar</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>

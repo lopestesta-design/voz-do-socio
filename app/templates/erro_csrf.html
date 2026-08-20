@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sessão expirada - {{ nome_sistema }}</title>
+    {% include "_head.html" %}
+</head>
+<body>
+    {% include "_topo.html" %}
+    <div class="container">
+        <header>
+            <h1>Sessão expirada</h1>
+        </header>
+
+        <p class="aviso">Este formulário ficou aberto tempo demais ou foi enviado
+        de outra página. Por segurança, o envio não foi aceito.</p>
+
+        <p class="aviso">Abra a página de novo e refaça o envio — seus dados
+        anteriores não foram gravados.</p>
+
+        <a href="{{ destino }}" class="voltar">Abrir a página de novo</a>
+    </div>
+    {% include "_rodape.html" %}
+</body>
+</html>
